@@ -1,0 +1,42 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="/img/favicon/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
+    <link rel="manifest" href="/img/favicon/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+<script>
+    // Script per cambiare la navbar quando si scorre
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        const heroSection = document.querySelector('.hero-section');
+        
+        // Valore di default (per le pagine senza Hero, es. Chi Siamo)
+        let triggerHeight = 50; 
+
+        if (heroSection) {
+            // SE siamo in Home (c'è la Hero Section):
+            // La navbar diventa nera solo quando abbiamo scrollato via tutta l'immagine.
+            // heroSection.offsetHeight è l'altezza totale dell'immagine/sezione.
+            // Togliamo 100px per far avvenire il cambio un attimo prima che finisca, per un effetto più fluido.
+            triggerHeight = heroSection.offsetHeight - 100; 
+        }
+
+        // Se abbiamo superato l'altezza stabilita, aggiungi la classe 'scrolled' (sfondo nero)
+        if (window.scrollY > triggerHeight) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
+</head>
