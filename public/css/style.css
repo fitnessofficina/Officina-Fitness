@@ -939,3 +939,14 @@
     .team-role {
         bottom: -20px; /* Spostiamo il tag un po' più giù se serve */
     }
+
+    /* --- SFONDO MENU A TENDINA SU MOBILE --- */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background-color: #0a0a0a; /* Sfondo scuro coerente col tema */
+        padding: 15px; /* Aggiunge un po' di spazio per far respirare il testo */
+        border-radius: 8px; /* Arrotonda dolcemente gli angoli del riquadro */
+        margin-top: 15px; /* Distanzia leggermente il menu dal logo in alto */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); /* Crea una bella ombra per staccarlo dallo sfondo */
+    }
+}
